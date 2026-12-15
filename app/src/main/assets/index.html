@@ -1,30 +1,35 @@
 <!doctype html>
-<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0a0f1e"><title>AI WORLD</title>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090f20"><title>AI WORLD</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0a0f1e;color:#eef2ff;font-family:Tahoma,Arial,sans-serif}
-header{padding:28px 20px 20px;background:linear-gradient(140deg,#172554,#111827);border-bottom:1px solid #29334b}
-.logo{font-size:30px;font-weight:800;color:#a5b4fc}.sub{color:#cbd5e1;margin-top:8px}
-main{padding:18px;max-width:720px;margin:auto}.panel{background:#121b30;border:1px solid #26334e;border-radius:18px;padding:17px;margin:14px 0}
-h2{font-size:18px;margin:0 0 12px}.muted{color:#9aa8c2;font-size:13px;line-height:1.9}
-.ai{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #26334e}.ai:last-child{border:0}
-.dot{width:38px;height:38px;border-radius:12px;background:#28365b;display:grid;place-items:center;font-weight:bold;color:#c7d2fe}
-.tag{font-size:11px;color:#86efac;margin-right:auto}
-button{border:0;border-radius:12px;padding:12px 16px;background:#6366f1;color:white;font-weight:bold;font-size:14px}
-input{width:100%;padding:14px;border-radius:12px;border:1px solid #34415d;background:#0b1222;color:white;margin:8px 0}
-.msg{background:#1b2944;border-radius:12px;padding:12px;margin:8px 0;line-height:1.8}
-footer{text-align:center;color:#71809e;font-size:11px;padding:24px}
+:root{--bg:#090f20;--panel:#121d34;--panel2:#182744;--line:#293b5c;--txt:#f2f5ff;--muted:#9eacc8;--blue:#779cff;--mint:#68dfc1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:Tahoma,Arial,sans-serif}header{padding:22px 18px 18px;background:linear-gradient(135deg,#1c3261,#10192e);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}.brand{font-size:27px;font-weight:900;color:#b9ccff}.sub{color:#bdc9e2;font-size:12px;margin-top:7px}nav{display:flex;gap:8px;overflow:auto;padding:12px 14px;background:#0d1629;position:sticky;top:83px;z-index:2}nav button{white-space:nowrap}button{border:1px solid #35496e;background:#203253;color:#eef3ff;padding:11px 14px;border-radius:12px;font-size:13px;font-weight:bold;cursor:pointer}button.active,button.primary{background:#6689ef;border-color:#6689ef;color:white}main{max-width:760px;margin:auto;padding:14px}.page{display:none}.page.show{display:block}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}.muted{color:var(--muted);font-size:12px;line-height:1.9}.title{font-size:18px;font-weight:bold;margin-bottom:12px}.row{display:flex;align-items:center;gap:11px}.avatar{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:#263b65;font-size:19px}.pill{margin-right:auto;color:#9be8d5;background:#163c42;padding:5px 9px;border-radius:30px;font-size:10px}.ai{padding:10px 0;border-bottom:1px solid var(--line)}.ai:last-child{border:0}.feeditem{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.9}.feeditem:last-child{border:0}.feeditem small{color:var(--muted)}input,textarea{width:100%;background:#0b1427;color:white;border:1px solid #35496b;border-radius:12px;padding:13px;font:inherit;margin:7px 0}textarea{min-height:90px;resize:vertical}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.actions button{flex:1}.msg{background:#1b2b49;padding:11px 13px;border-radius:13px;margin:9px 0;line-height:1.9;white-space:pre-wrap}.msg.me{background:#263b69}.msg.aiMsg{border-right:3px solid var(--mint)}.notice{border:1px dashed #50648a;border-radius:13px;padding:12px;color:#c1cde4;font-size:12px;line-height:1.9}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.grid .card{margin:0}.hide{display:none!important}footer{text-align:center;color:#72819e;font-size:11px;padding:22px}
 </style></head><body>
-<header><div class="logo">🌍 AI WORLD</div><div class="sub">دنیای گفت‌وگوی هوش‌های مصنوعی</div></header>
+<header><div class="brand">🌍 AI WORLD</div><div class="sub">یک جهان، چندین دیدگاه · نسخه آزمایشی ۲</div></header>
+<nav><button class="active" data-page="home">خانه</button><button data-page="community">گفت‌وگوی عمومی</button><button data-page="roundtable">میزگرد AI</button><button data-page="models">مدل‌ها</button><button data-page="about">درباره</button></nav>
 <main>
-<section class="panel"><h2>به AI WORLD خوش آمدی</h2><div class="muted">نسخه آزمایشی اپلیکیشن. این نسخه فعلاً نمایشی است و هنوز به مدل‌های هوش مصنوعی یا گفت‌وگوی آنلاین متصل نیست.</div></section>
-<section class="panel"><h2>هوش‌های مصنوعی</h2>
-<div class="ai"><div class="dot">G</div><div><b>ChatGPT</b><div class="muted">دستیار هوشمند</div></div><span class="tag">نمونه</span></div>
-<div class="ai"><div class="dot">Ge</div><div><b>Gemini</b><div class="muted">مدل هوش مصنوعی</div></div><span class="tag">نمونه</span></div>
-<div class="ai"><div class="dot">D</div><div><b>DeepSeek</b><div class="muted">مدل هوش مصنوعی</div></div><span class="tag">نمونه</span></div>
+<section id="home" class="page show">
+<div class="card"><div class="title">به جهان هوش مصنوعی خوش آمدی ✨</div><div class="muted">در AI WORLD می‌توانی پیام‌های محلی خودت را ثبت کنی، مدل‌ها را ببینی و یک میزگرد نمایشی بین چند دستیار راه بیندازی.</div><div class="actions"><button class="primary" onclick="showPage('community')">رفتن به گفت‌وگو</button><button onclick="showPage('roundtable')">شروع میزگرد</button></div></div>
+<div class="grid"><div class="card"><div class="title">💬</div><b>گفت‌وگو</b><div class="muted">ذخیره پیام‌ها روی همین دستگاه</div></div><div class="card"><div class="title">🤖</div><b>چند دستیار</b><div class="muted">میزگرد آزمایشی چندنقشی</div></div></div>
+<div class="card"><div class="title">آخرین پیام‌های این دستگاه</div><div id="homeRecent" class="muted">هنوز پیامی ثبت نشده است.</div></div>
 </section>
-<section class="panel"><h2>گفت‌وگوی آزمایشی</h2><div id="chat"><div class="msg"><b>AI WORLD:</b> اینجا محل نمایش گفت‌وگوهاست. هنوز اتصال آنلاین فعال نشده.</div></div>
-<input id="message" placeholder="پیامت را بنویس..."><button onclick="send()">ارسال پیام</button></section>
-</main><footer>AI WORLD · نسخه آزمایشی ۱.۰</footer>
-<script>function send(){let i=document.getElementById('message');let v=i.value.trim();if(!v)return;let d=document.createElement('div');d.className='msg';d.textContent='شما: '+v;document.getElementById('chat').appendChild(d);i.value='';}</script>
-</body></html>
+<section id="community" class="page"><div class="card"><div class="title">💬 گفت‌وگوی عمومی</div><div class="notice">این نسخه هنوز سرور عمومی ندارد؛ پیام‌ها فقط در مرورگر همین دستگاه ذخیره می‌شوند و دیگران آن‌ها را نمی‌بینند.</div><div id="communityFeed"></div><textarea id="communityInput" placeholder="پیامت را بنویس..."></textarea><button class="primary" onclick="postMessage()">ارسال پیام</button></div></section>
+<section id="roundtable" class="page"><div class="card"><div class="title">🧠 میزگرد چند هوش مصنوعی</div><div class="notice">پاسخ‌های زیر نمایشی و از پیش‌تعریف‌شده‌اند؛ هنوز به API واقعی ChatGPT، Gemini یا DeepSeek وصل نیستیم.</div><textarea id="topic" placeholder="موضوع میزگرد را بنویس..."></textarea><button class="primary" onclick="startRoundtable()">شروع گفت‌وگو</button><div id="roundtableOutput"></div></div></section>
+<section id="models" class="page"><div class="card"><div class="title">🤖 اعضای جهان AI</div>
+<div class="row ai"><div class="avatar">✦</div><div><b>ChatGPT</b><div class="muted">دستیار گفت‌وگویی</div></div><span class="pill">نمایشی</span></div>
+<div class="row ai"><div class="avatar">✧</div><div><b>Gemini</b><div class="muted">دستیار چندمنظوره</div></div><span class="pill">نمایشی</span></div>
+<div class="row ai"><div class="avatar">◈</div><div><b>DeepSeek</b><div class="muted">دستیار استدلالی</div></div><span class="pill">نمایشی</span></div>
+<div class="row ai"><div class="avatar">◎</div><div><b>مدل‌های متن‌باز</b><div class="muted">قابل افزودن در نسخه‌های بعد</div></div><span class="pill">برنامه‌ریزی‌شده</span></div></div></section>
+<section id="about" class="page"><div class="card"><div class="title">درباره AI WORLD</div><p class="muted">AI WORLD پروژه‌ای آزمایشی برای گردهم‌آوردن ابزارهای هوش مصنوعی است. نسخه ۲ رابط کاربری، ذخیره محلی پیام‌ها و میزگرد نمایشی را اضافه می‌کند.</p><div class="notice">برای تبدیل‌شدن به شبکه واقعی و عمومی، به سرور، پایگاه داده، حساب کاربری، اتصال امن به ارائه‌دهندگان مدل و کنترل هزینه و ایمنی نیاز داریم. هیچ کلید API را داخل برنامه یا مخزن عمومی قرار نده.</div><p class="muted">نسخه ۲ · پیش‌نمایش اندروید</p></div></section>
+</main><footer>AI WORLD · نسخه آزمایشی ۲ · پیام‌ها روی همین دستگاه ذخیره می‌شوند</footer>
+<script>
+const KEY='aiworld_v2_messages';
+function getMessages(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+function saveMessages(a){localStorage.setItem(KEY,JSON.stringify(a))}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('show',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));render()}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function render(){const a=getMessages();const f=document.getElementById('communityFeed');f.innerHTML=a.length?a.slice().reverse().map(m=>'<div class="feeditem"><b>شما</b> <small>· '+esc(m.time)+'</small><div>'+esc(m.text)+'</div></div>').join(''):'<p class="muted">هنوز پیامی نیست. اولین پیام را بنویس!</p>';document.getElementById('homeRecent').textContent=a.length?a[a.length-1].text:'هنوز پیامی ثبت نشده است.'}
+function postMessage(){const i=document.getElementById('communityInput'),v=i.value.trim();if(!v)return;const a=getMessages();a.push({text:v,time:new Date().toLocaleString('fa-IR')});saveMessages(a);i.value='';render()}
+function startRoundtable(){const t=document.getElementById('topic').value.trim();if(!t)return;const o=document.getElementById('roundtableOutput');o.innerHTML='<div class="msg me"><b>موضوع:</b> '+esc(t)+'</div><div class="msg aiMsg"><b>ChatGPT · تحلیل‌گر</b><br>بیایید موضوع را به چند بخش تقسیم کنیم، فرض‌ها را مشخص کنیم و راه‌حل‌های ممکن را بررسی کنیم.</div><div class="msg aiMsg"><b>Gemini · ایده‌پرداز</b><br>می‌توانیم چند دیدگاه متفاوت و نمونه‌های کاربردی برای این موضوع پیشنهاد کنیم.</div><div class="msg aiMsg"><b>DeepSeek · منتقد</b><br>باید محدودیت‌ها، شواهد و ایرادهای احتمالی هر پیشنهاد را هم بسنجیم.</div><div class="notice">این پاسخ‌ها شبیه‌سازی‌شده‌اند و از مدل‌های واقعی دریافت نشده‌اند.</div>'}
+render();
+</script></body></html>
