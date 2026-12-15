@@ -21,7 +21,7 @@ export default {
         if (!response.ok) return Response.json({ error: "فهرست مدل‌ها فعلاً در دسترس نیست." }, { status: 502, headers });
         const data = await response.json();
         const models = (Array.isArray(data.data) ? data.data : [])
-          .filter(m => m && typeof m.id === "string" && typeof m.name === "string" &&
+          .filter(m => m && typeof m.id === "string" && typeof m.name === "string" && m.id.endsWith(":free") &&
             (!m.architecture?.output_modalities || m.architecture.output_modalities.includes("text")))
           .map(m => ({
             id: m.id,
@@ -29,7 +29,8 @@ export default {
             provider: (m.id.split("/")[0] || "Other"),
             price: m.pricing?.prompt ? ("قیمت ورودی: " + m.pricing.prompt + " دلار/توکن") : ""
           }));
-        return Response.json({ models, total: models.length, source: "OpenRouter" }, { headers });
+        models.unshift({ id: "openrouter/free", name: "انتخاب خودکار مدل رایگان", provider: "OpenRouter", price: "رایگان؛ انتخاب خودکار" });
+        return Response.json({ models, total: models.length, source: "OpenRouter", freeOnly: true }, { headers });
       } catch {
         return Response.json({ error: "دریافت فهرست مدل‌ها ناموفق بود." }, { status: 502, headers });
       }
@@ -45,8 +46,9 @@ export default {
       if (!Array.isArray(body.messages) || body.messages.length < 1 || body.messages.length > 16) {
         return Response.json({ error: "ساختار پیام‌ها معتبر نیست." }, { status: 400, headers });
       }
-      const modelId = typeof body.modelId === "string" && /^[a-zA-Z0-9._:/-]{1,160}$/.test(body.modelId)
-        ? body.modelId : "openrouter/auto";
+      const requestedModel = typeof body.modelId === "string" ? body.modelId : "openrouter/free";
+      const modelId = requestedModel === "openrouter/free" || /^[a-zA-Z0-9._-]+\/[a-zA-Z0-9._-]+:free$/.test(requestedModel)
+        ? requestedModel : "openrouter/free";
       const messages = body.messages.map(m => {
         if (!["user", "assistant"].includes(m.role) || typeof m.content !== "string" || m.content.length > 4000) {
           throw new Error("پیام نامعتبر است.");
