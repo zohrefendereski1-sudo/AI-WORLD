@@ -1,28 +1,29 @@
-# AI WORLD — Multi-model gateway
+# AI WORLD — Free-first multi-model gateway
 
-AI WORLD lists the live text-model catalog from OpenRouter and routes chat requests through one server-side credential. The catalog is dynamic; new models appear when the gateway lists them. A listed model is not necessarily free or available to every account.
+AI WORLD loads a live catalog of free text models from OpenRouter. The server filters the catalog to model IDs ending in `:free` and also offers OpenRouter's automatic free-model router. Chat requests are restricted to those free-model IDs; paid model IDs are rejected and fall back to the free router.
 
 ## Setup
 
 1. Deploy `worker.js` as a Cloudflare Worker.
-2. In Worker Settings → Variables and Secrets, add `OPENROUTER_API_KEY` as a **Secret**. Never put the key in this repository, app, or chat.
-3. Deploy/redeploy the Worker.
-4. Test `/health`, then `/api/models`.
-5. In AI WORLD, save the Worker URL and tap connection check. Choose a model in the chat screen.
+2. With a parent/guardian reviewing the provider's age rules and privacy terms, create/configure an OpenRouter API key if the provider permits the account to do so.
+3. In Worker Settings → Variables and Secrets, add `OPENROUTER_API_KEY` as a **Secret**. Never put the key in this repository, app, or chat.
+4. Deploy/redeploy the Worker.
+5. Test `/health`, then `/api/models`. The latter returns the current free text-model catalog.
+6. In AI WORLD, save the Worker URL and tap connection check. Choose a free model in the chat screen.
 
-Because the app is used by a teen, a parent/guardian should review provider age requirements, privacy terms, and spending settings and handle account creation/secret setup where required. Do not add a payment method or enable paid usage without adult review.
+Do not add a payment method or buy credits. If provider access requires an adult-owned account, an adult must handle setup and supervise it.
 
 ## API
 
 - `GET /health`
-- `GET /api/models`: live text models from `https://openrouter.ai/api/v1/models`
-- `POST /api/chat`: JSON `{"modelId":"provider/model-id","messages":[{"role":"user","content":"Hello"}]}`
+- `GET /api/models`: free text models from `https://openrouter.ai/api/v1/models`, plus `openrouter/free`
+- `POST /api/chat`: JSON `{"modelId":"provider/model:free","messages":[{"role":"user","content":"Hello"}]}`
 
-The chat endpoint uses `https://openrouter.ai/api/v1/chat/completions`. The app's roundtable requests up to five models per topic to limit accidental usage; each response may consume provider quota/credits.
+The chat endpoint uses `https://openrouter.ai/api/v1/chat/completions`. The app's roundtable requests up to five models per topic. Even free models can have strict rate limits, and each call uses the account's free quota.
 
-## Availability and cost
+## Availability and limits
 
-OpenRouter documents a unified API for hundreds of models from many providers. Availability, free quotas, rate limits, privacy, and pricing vary by model and account and may change. Check the current model catalog and provider terms before use. Some models require paid credits. Listing a model does not mean AI WORLD has tested or endorsed it.
+Free-model availability, quotas, provider privacy policies, and age requirements can change. OpenRouter documents that free variants ending in `:free` have no model usage price but are rate limited; its current documentation lists 20 requests/minute and 50 requests/day for these variants. A free model may be unavailable temporarily. AI WORLD does not guarantee uptime or unlimited use.
 
 Official docs: https://openrouter.ai/docs
-Model catalog: https://openrouter.ai/models
+Free models: https://openrouter.ai/collections/free-models/
