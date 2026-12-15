@@ -1,27 +1,76 @@
-# AI WORLD API (Cloudflare Worker)
+# AI WORLD API — Multi-model setup
 
-This is the secure server-side bridge between the Android app and an OpenAI-compatible chat-completions provider.
+The Worker serves a safe model catalog and routes chat requests to an allowlisted OpenAI-compatible provider. Provider credentials remain in Worker secrets.
 
-## Required Worker environment variables / secrets
+## 1) Configure model catalog
 
-- `AI_BASE_URL`: provider API base ending in `/v1` (example format: `https://provider.example/v1`)
-- `AI_API_KEY`: provider key; add as a **secret**, never commit it
-- `AI_MODEL`: exact model identifier supported by the provider
-- `ALLOWED_ORIGIN` (optional): allowed browser origin. Leave unset for the Android WebView/mobile app unless you know the required origin.
+Create a Worker variable named `MODEL_CATALOG` containing a JSON array. Example template (replace IDs/model names with the exact IDs shown in the provider dashboard):
 
-## Deploy using the Cloudflare dashboard
+```json
+[
+  {
+    "id": "gemini-main",
+    "name": "Gemini",
+    "provider": "Google",
+    "model": "YOUR_GEMINI_MODEL_ID",
+    "baseUrl": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "keyEnv": "GEMINI_API_KEY"
+  },
+  {
+    "id": "deepseek-main",
+    "name": "DeepSeek",
+    "provider": "DeepSeek",
+    "model": "YOUR_DEEPSEEK_MODEL_ID",
+    "baseUrl": "https://api.deepseek.com/v1",
+    "keyEnv": "DEEPSEEK_API_KEY"
+  },
+  {
+    "id": "groq-main",
+    "name": "Groq hosted model",
+    "provider": "Groq",
+    "model": "YOUR_GROQ_MODEL_ID",
+    "baseUrl": "https://api.groq.com/openai/v1",
+    "keyEnv": "GROQ_API_KEY"
+  },
+  {
+    "id": "mistral-main",
+    "name": "Mistral",
+    "provider": "Mistral AI",
+    "model": "YOUR_MISTRAL_MODEL_ID",
+    "baseUrl": "https://api.mistral.ai/v1",
+    "keyEnv": "MISTRAL_API_KEY"
+  },
+  {
+    "id": "qwen-main",
+    "name": "Qwen",
+    "provider": "Alibaba Cloud",
+    "model": "YOUR_QWEN_MODEL_ID",
+    "baseUrl": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "keyEnv": "QWEN_API_KEY"
+  },
+  {
+    "id": "openrouter-main",
+    "name": "OpenRouter models",
+    "provider": "OpenRouter",
+    "model": "YOUR_OPENROUTER_MODEL_ID",
+    "baseUrl": "https://openrouter.ai/api/v1",
+    "keyEnv": "OPENROUTER_API_KEY"
+  }
+]
+```
 
-1. Create a Worker in a Cloudflare account (a parent/guardian may need to help with account eligibility and terms).
-2. Paste the contents of `worker.js` into the Worker editor and deploy.
-3. In Worker Settings → Variables and Secrets, add the three required values above. Mark `AI_API_KEY` as a secret.
-4. Redeploy if prompted, then open `https://YOUR-WORKER.workers.dev/health`. It should return JSON with `ok: true`.
-5. In AI WORLD → گفت‌وگوی عمومی, enter the Worker URL and tap بررسی اتصال.
+Add each referenced `*_API_KEY` as a separate Worker **Secret**. Never put real keys in this repository, the app, or chat. You can add Anthropic Claude, OpenAI, xAI Grok, Together AI, Fireworks, Cerebras and other compatible providers by adding a catalog entry with the provider's official base URL, exact supported model ID and a secret binding name.
 
-The app never receives or stores the provider API key. The server validates message shape and length and limits each request to the latest 16 messages. Provider usage may cost money; check its current free-tier and billing terms before enabling it. Do not publish a key or paste it into chat, GitHub, or the Android app.
+Only list providers/models for which you have legitimate API access. Model availability, pricing, free quotas and compatibility vary; verify them in the provider's official dashboard/docs. The model catalog exposes labels and model IDs, never keys.
 
-## API
+## 2) Endpoints
 
 - `GET /health`
-- `POST /api/chat` with JSON: `{"messages":[{"role":"user","content":"سلام"}]}`
+- `GET /api/models` returns the public, sanitized catalog.
+- `POST /api/chat` accepts `{"modelId":"gemini-main","messages":[{"role":"user","content":"Hello"}]}`.
 
-The provider endpoint is expected to support OpenAI-compatible `/chat/completions`.
+The app can choose a model in the chat screen. The AI roundtable asks up to five configured models and displays their separate answers. This uses provider credits/quota for each request.
+
+## 3) Deploy
+
+Deploy `worker.js` in Cloudflare Workers, configure `MODEL_CATALOG` as a variable and each API key as a Secret, then test `/health` and `/api/models`. Review provider age requirements, billing and privacy terms with a parent/guardian before creating accounts or enabling paid usage.
