@@ -1,4 +1,5 @@
 name: Build AI WORLD APK
+# Rebuild after the app startup fix
 on:
   workflow_dispatch:
   push:
